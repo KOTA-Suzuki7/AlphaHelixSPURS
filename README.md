@@ -1,8 +1,12 @@
-# Can helix rules improve the selection of stabilizing protein mutations?
+# AlphaHelixSPURS | Adapting a protein stability predictor with α-helix biochemistry
 
 **Kota Suzuki · Stanford CS 279 · December 2026**
 
-A protein scientist has budget to test 20 single-amino-acid substitutions. Would adding five biochemical rules to **SPURS**, a pretrained stability predictor, help choose a better set? I benchmarked the two rankings against published MegaScale measurements. The correction changed **3 of 440 recommendations** on 22 test proteins and showed **no measurable improvement** in the mean stabilizing hit rate.
+I adapted **SPURS**, a pretrained machine learning model for protein stability, to rank single-amino-acid substitutions in proteins that contain α-helices. I translated [published findings on helix biochemistry](SOURCES.md#scientific-sources) into five structural features and trained a ridge regression model to correct SPURS’s predictions. I kept the original neural network frozen and learned how much weight to give each feature from experimental stability measurements on 194 training proteins.
+
+For example, one feature uses [Pace and Scholtz’s experimental helix propensity scale](https://pmc.ncbi.nlm.nih.gov/articles/PMC1299714/) to flag substitutions that favor helix formation at a solvent-exposed site in the middle of a helix. The other four features describe helix starts, buried side-chain packing, possible charge pairs and glycine at helix exits. The model still ranks substitutions across the whole protein, so an edit at a helix can compete with an edit elsewhere.
+
+**Did the adaptation change which mutations I would send to the lab?** With a budget of 20 picks per protein, the correction changed **3 of 440 recommendations** across 22 test proteins. Against published MegaScale measurements, it showed **no measurable improvement** in the fraction of picks that stabilized the protein.
 
 [Read the portfolio report](report/alphahelix-spurs.pdf) · [Inspect the five features and fitting code](analysis/model.py) · [Browse the measured results](results/summary.csv)
 
