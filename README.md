@@ -1,6 +1,8 @@
 # AlphaHelixSPURS | Adapting a protein stability predictor with α-helix biochemistry
 
-**Kota Suzuki · Stanford CS 279 · December 2026**
+**Kota Suzuki · Stanford · December 2026**
+
+CS 279 Comp Bio: Struct. of Biomolecules · Instructor: Prof. Ron Dror
 
 I adapted **SPURS**, a pretrained machine learning model for protein stability, to rank single-amino-acid substitutions in proteins that contain α-helices. I translated [published findings on helix biochemistry](SOURCES.md#scientific-sources) into five structural features and trained a ridge regression model to correct SPURS’s predictions. I kept the original neural network frozen and learned how much weight to give each feature from experimental stability measurements on 194 training proteins.
 
