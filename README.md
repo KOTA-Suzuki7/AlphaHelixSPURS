@@ -53,6 +53,6 @@ The full workflow downloads the pinned 2.68 GB checkpoint on first use, verifies
 
 The [SPURS authors](https://doi.org/10.1038/s41467-025-67609-4) supplied the trained neural network. [Tsuboyama et al.](https://doi.org/10.1038/s41586-023-06328-6) supplied the experimental measurements and structures. The project contribution is the five-feature correction and the fixed-budget, protein-level evaluation. [SOURCES.md](SOURCES.md) records data attribution, upstream code and license, the two import changes, and AI assistance.
 
-This repository retains its original URL for previously shared links. The completed study concerns protein folding stability. Antibody–tau binding affinity was outside the scope of this benchmark.
+Links shared under the repository’s [former name](https://github.com/KOTA-Suzuki7/Designing-antibodies-with-that-better-bind-to-tau-proteins) redirect here. The completed study concerns protein folding stability. Antibody–tau binding affinity was outside the scope of this benchmark.
 
 The [figure script](scripts/plot_results.py) uses the reference CSVs in `results/`; run it with Python, NumPy and Matplotlib to redraw the two figures in `figures/`.
