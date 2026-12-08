@@ -1,14 +1,14 @@
-# AlphaHelixSPURS | Adapting a protein stability predictor with α-helix biochemistry
+# AlphaHelixSPURS | Adapting a pretrained ML model with α-helix biochemistry
 
 **Kota Suzuki · Stanford · December 2026**
 
 CS 279 Comp Bio: Struct. of Biomolecules · Instructor: Prof. Ron Dror
 
-I adapted **SPURS**, a pretrained machine learning model for protein stability, to rank single-amino-acid substitutions in proteins that contain α-helices. I translated [published findings on helix biochemistry](SOURCES.md#scientific-sources) into five structural features and trained a ridge regression model to correct SPURS’s predictions. I kept the original neural network frozen and learned how much weight to give each feature from experimental stability measurements on 194 training proteins.
+**If a lab can test only twenty amino acid substitutions per protein, can a model help choose a better twenty?** In Stanford’s computational structural biology course, I tested whether knowledge of α-helix biochemistry could improve the rankings of **SPURS, a pretrained machine learning (ML) model that predicts how a mutation changes protein stability**. I kept SPURS frozen and trained a linear model to adjust its predictions using five structural features drawn from the literature. [SPURS paper](https://doi.org/10.1038/s41467-025-67609-4) · [Biochemical sources](SOURCES.md#scientific-sources)
 
-For example, one feature uses [Pace and Scholtz’s experimental helix propensity scale](https://pmc.ncbi.nlm.nih.gov/articles/PMC1299714/) to flag substitutions that favor helix formation at a solvent-exposed site in the middle of a helix. The other four features describe helix starts, buried side-chain packing, possible charge pairs and glycine at helix exits. The model still ranks substitutions across the whole protein, so an edit at a helix can compete with an edit elsewhere.
+Across 22 test proteins, the linear correction changed **3 of 440 recommendations**. When I checked the selections against published MegaScale measurements, the fraction that stabilized the protein showed **no measurable improvement** (79.45% for SPURS alone and 79.22% with the correction). SPURS may already have learned some of these biochemical patterns from MegaScale, which also supplied the training data for my linear model.
 
-**Did the adaptation change which mutations I would send to the lab?** With a budget of 20 picks per protein, the correction changed **3 of 440 recommendations** across 22 test proteins. Against published MegaScale measurements, it showed **no measurable improvement** in the fraction of picks that stabilized the protein.
+For example, one feature flags substitutions that favor helix formation at a solvent-exposed site in the middle of a helix. The other four describe helix starts, buried side-chain packing, possible charge pairs and glycine at helix exits. Each substitution competes with candidates across the whole protein. [Pace and Scholtz’s experimental helix propensity scale](https://pmc.ncbi.nlm.nih.gov/articles/PMC1299714/)
 
 [Read the portfolio report](report/alphahelix-spurs.pdf) · [Inspect the five features and fitting code](analysis/model.py) · [Browse the measured results](results/summary.csv)
 
@@ -27,11 +27,11 @@ Hit rate and mean gain weight each protein equally. Coverage pools all recommend
 ## Experiment
 
 1. Start from 298 parent structures in the published split. Retain the 237 with at least four consecutive residues assigned to an α-helix by eight-state DSSP. This gives 194 training, 21 validation and 22 test proteins.
-2. Run frozen SPURS for 226,404 possible single substitutions across the cohort. Reverse the sign of its raw score so higher means more stabilizing.
+2. Run the pretrained SPURS neural network on 226,404 possible single substitutions across the cohort. Reverse the sign of its raw score so higher means more stabilizing.
 3. Calculate five features from the parent structure: N-capping, buried packing, a potential opposite-charge pair, glycine at helix exit, and exposed helix-interior propensity. Fit a parent-balanced ridge correction on training residuals. Keep the SPURS coefficient fixed and select the ridge penalty on validation proteins.
 4. Freeze each method’s top 20 edits per test protein. Compare the measured outcomes and resample proteins in pairs 10,000 times. See the [shortlists](results/test-picks.csv), [per-protein results](results/per-parent.csv), [weights](results/weights.csv), and [confidence intervals](results/paired.csv).
 
-**Interpretation.** Nineteen of 22 proteins had identical shortlist membership. These data do not establish that SPURS learned all five biochemical rules. The correction may also have been too small or too simple to change the ranking. The experiment used an existing assay dataset, and earlier project iterations examined the test cohort. Of 194 correction-training proteins, 180 were retained in the SPURS supervised training roster. See the [training-only diagnostic](figures/figure-2-training-helix-propensity.png) and [14-protein sensitivity fit](results/paired.csv). A fresh experimental panel would be a stronger test of transfer.
+**Interpretation.** The two models selected the same twenty edits for 19 of 22 proteins. Of the 194 proteins used to train the linear correction, 180 also appeared in SPURS’s supervised training set. The overlap makes the shared-data explanation plausible. A small linear correction could also leave most rankings intact. Earlier project iterations examined the test cohort, so a fresh experimental panel would provide a stronger test of transfer. [Training-only diagnostic](figures/figure-2-training-helix-propensity.png) · [14-protein sensitivity fit](results/paired.csv)
 
 ## Reproduce the results
 
