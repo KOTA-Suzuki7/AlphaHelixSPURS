@@ -1,0 +1,10 @@
+{
+  "split": {
+    "train": 194,
+    "val": 21,
+    "test": 22
+  },
+  "test_picks_sha256": "2640c7b7c136f345d5abb5d62a8a563edd3567632580befe324c83882e9bc0ad",
+  "bootstrap_replicates": 10000,
+  "numpy_bootstrap_seed": 279
+}

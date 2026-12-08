@@ -1,0 +1,37 @@
+--- a/spurs/datamodules/datasets/utils.py
++++ b/spurs/datamodules/datasets/utils.py
+@@ -1,6 +1,6 @@
+ import lmdb
+ from tqdm import tqdm
+-from atom3d.datasets import LMDBDataset
++
+ import lmdb
+ import pickle 
+ from tqdm import tqdm
+--- a/spurs/inference.py
++++ b/spurs/inference.py
+@@ -3,7 +3,7 @@
+ 
+ import numpy as np
+ import torch
+-from huggingface_hub import hf_hub_download
++
+ from omegaconf import OmegaConf
+ 
+ 
+@@ -70,6 +70,7 @@
+     Example:
+         >>> model, cfg = get_SPURS_from_hub()
+     """
++    from huggingface_hub import hf_hub_download
+     config_path = hf_hub_download(repo_id=repo_id, filename="spurs/.hydra/config.yaml")
+     ckpt_path = hf_hub_download(repo_id=repo_id, filename="spurs/checkpoints/best.ckpt")
+ 
+@@ -103,6 +104,7 @@
+     Example:
+         >>> model, cfg = get_SPURS_multi_from_hub()
+     """
++    from huggingface_hub import hf_hub_download
+     config_path = hf_hub_download(repo_id=repo_id, filename="spurs_multi/.hydra/config.yaml")
+     ckpt_path = hf_hub_download(repo_id=repo_id, filename="spurs_multi/checkpoints/best.ckpt")
+ 

@@ -1,0 +1,11 @@
+model,alpha,val_hit_rate
+spurs_adjusted,0.0001,0.819989516274346
+spurs_adjusted,0.001,0.819989516274346
+spurs_adjusted,0.01,0.819989516274346
+spurs_adjusted,0.1,0.8176085638933936
+spurs_adjusted,1.0,0.8176085638933936
+spurs_adjusted_sensitivity,0.0001,0.812053008337838
+spurs_adjusted_sensitivity,0.001,0.812053008337838
+spurs_adjusted_sensitivity,0.01,0.819989516274346
+spurs_adjusted_sensitivity,0.1,0.819989516274346
+spurs_adjusted_sensitivity,1.0,0.8176085638933936

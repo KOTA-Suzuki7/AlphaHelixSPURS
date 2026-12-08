@@ -1,0 +1,18 @@
+{
+  "split_sha": "9e06230fe8febd8f07f8fab374f153328d4bdde20b78de15ead93b39e61ca1eb",
+  "mask_sha": "a40b4f6849af5a26763b30ffbcd1e891e7dd20f71b1eb07654f06bff5f0d856d",
+  "source_sha": "a04e9f64e7cd88043d97ce0b39368d32d3a9f20332d9fac0ea2ce751e24ea102",
+  "figure_test_ids": 28,
+  "original_split_proteins": {
+    "train": 239,
+    "val": 31,
+    "test": 28
+  },
+  "broad_cohort_proteins": {
+    "train": 194,
+    "val": 21,
+    "test": 22
+  },
+  "broad_cohort_spurs_training_overlap": 180,
+  "figure_ids_sha": "7e6c621b7c18a5e37ead5f31baf105300f0e5f79b051e9b84095fe5a7f02473a"
+}
